@@ -1,3 +1,19 @@
+/* Load the large feature catalogue before the legacy controllers initialize. */
+(function(){
+  var host=document.getElementById('featurelab');
+  if(!host) return;
+  var parts=["./assets/data/featurelab-01.html","./assets/data/featurelab-02.html","./assets/data/featurelab-03.html","./assets/data/featurelab-04.html","./assets/data/featurelab-05.html","./assets/data/featurelab-06.html","./assets/data/featurelab-07.html","./assets/data/featurelab-08.html"];
+  var markup='';
+  for(var i=0;i<parts.length;i++){
+    var request=new XMLHttpRequest();
+    request.open('GET',parts[i],false);
+    request.send(null);
+    if(request.status!==200 && request.status!==0) throw new Error('Unable to load feature catalogue part '+(i+1));
+    markup+=request.responseText;
+  }
+  host.innerHTML=markup;
+})();
+
 /* Original inline script 1 of 12 */
 
 (function(){
